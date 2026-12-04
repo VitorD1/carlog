@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ profile.full_name }}{% endblock %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8 cl-card p-4 d-flex gap-4 align-items-center">
+            {% if profile.picture %}
+                <img src="{{ profile.picture.url }}" alt="{{ profile.full_name }}" class="cl-avatar">
+            {% else %}
+                <div class="cl-avatar cl-avatar-empty">{{ profile.user.username|first|upper }}</div>
+            {% endif %}
+            <div>
+                <h2>{{ profile.full_name }}</h2>
+                <p class="mb-1">@{{ profile.user.username }}</p>
+                <p class="mb-1">Град: {{ profile.city|default:"не е посочен" }}</p>
+                <p class="text-muted small">Регистриран на {{ profile.user.date_joined|date:"d.m.Y" }}</p>
+                {% if user == profile.user %}
+                    <a class="btn cl-btn btn-sm" href="{% url 'profile-edit' %}">Редактирай профила</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

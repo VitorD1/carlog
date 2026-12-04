@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5 cl-card p-4">
+            <h2 class="mb-3">Регистрация</h2>
+            {% include 'partials/form.html' with button='Регистрирай ме' %}
+            <p class="mt-3 mb-0">Вече имаш профил? <a href="{% url 'login' %}">Вход</a></p>
+        </div>
+    </div>
+{% endblock %}
