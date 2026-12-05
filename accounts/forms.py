@@ -24,7 +24,7 @@ class RegisterForm(UserCreationForm):
 class ProfileEditForm(forms.ModelForm):
     class Meta:
         model = Profile
-        exclude = ['user']
+        exclude = ['user', 'specialties']
         labels = {
             'first_name': 'Име',
             'last_name': 'Фамилия',

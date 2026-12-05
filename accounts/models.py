@@ -41,6 +41,12 @@ class Profile(models.Model):
         blank=True,
     )
 
+    specialties = models.ManyToManyField(
+        'catalog.Category',
+        blank=True,
+        related_name='mechanics',
+    )
+
     picture = models.ImageField(
         upload_to='profile_pictures/',
         blank=True,

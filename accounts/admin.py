@@ -12,4 +12,5 @@ class AppUserAdmin(UserAdmin):
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
     list_display = ['user', 'first_name', 'last_name', 'city']
+    filter_horizontal = ['specialties']
     search_fields = ['user__username', 'city']
