@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Нямате достъп{% endblock %}
+{% block content %}
+    <div class="text-center py-5">
+        <h1 class="display-3 cl-accent">403</h1>
+        <p class="lead">Нямате права за тази страница.</p>
+        <a class="btn cl-btn" href="{% url 'home' %}">Към началото</a>
+    </div>
+{% endblock %}

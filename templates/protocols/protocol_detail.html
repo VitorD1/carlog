@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load car_tags %}
+{% block title %}Протокол №{{ protocol.pk }}{% endblock %}
+{% block content %}
+    <div class="cl-card p-4">
+        <div class="d-flex justify-content-between flex-wrap gap-2">
+            <div>
+                <h1 class="h3">Протокол №{{ protocol.pk }}</h1>
+                <p class="mb-1"><a href="{% url 'car-detail' protocol.car.pk %}">{{ protocol.car }}</a></p>
+                <p class="mb-1">Дата: {{ protocol.date|date:"d.m.Y" }} · Пробег: {{ protocol.mileage }} км</p>
+                <p class="mb-1">Механик: {{ protocol.mechanic.profile.full_name }}</p>
+            </div>
+            {% if user == protocol.mechanic %}
+                <div>
+                    <a class="btn btn-sm btn-outline-secondary" href="{% url 'protocol-edit' protocol.pk %}">Редактирай</a>
+                    <a class="btn btn-sm btn-outline-danger" href="{% url 'protocol-delete' protocol.pk %}">Изтрий</a>
+                </div>
+            {% endif %}
+        </div>
+
+        <h2 class="h5 mt-4">Труд</h2>
+        <table class="table table-sm">
+            {% for line in protocol.protocol_operations.all %}
+                <tr><td>{{ line.operation.code }}</td><td>{{ line.operation.name }}</td><td class="text-end">{{ line.labor_price|euro }}</td></tr>
+            {% endfor %}
+            <tr class="fw-bold"><td colspan="2">Общо труд</td><td class="text-end">{{ protocol.labor_total|euro }}</td></tr>
+        </table>
+
+        <h2 class="h5 mt-4">Части</h2>
+        <table class="table table-sm">
+            {% for part in protocol.parts.all %}
+                <tr>
+                    <td>{{ part.name }}</td>
+                    <td>{{ part.quantity }} x {{ part.unit_price|euro }}</td>
+                    <td class="text-end">{{ part.total|euro }}</td>
+                    {% if user == protocol.mechanic %}<td class="text-end"><a class="text-danger" href="{% url 'part-delete' part.pk %}">Изтрий</a></td>{% endif %}
+                </tr>
+            {% empty %}
+                <tr><td colspan="3" class="text-muted">Без вложени части.</td></tr>
+            {% endfor %}
+            <tr class="fw-bold"><td colspan="2">Общо части</td><td class="text-end">{{ protocol.parts_total|euro }}</td></tr>
+        </table>
+        {% if user == protocol.mechanic %}
+            <a class="btn btn-sm btn-outline-secondary mb-3" href="{% url 'part-add' protocol.pk %}">Добави част</a>
+        {% endif %}
+
+        <p class="h4 text-end">Общо: {{ protocol.total|euro }}</p>
+        {% if protocol.notes %}<p class="text-muted">{{ protocol.notes|linebreaksbr }}</p>{% endif %}
+    </div>
+{% endblock %}

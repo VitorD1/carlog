@@ -4,8 +4,27 @@
     <div class="cl-hero p-5 rounded-3 mb-4">
         <h1 class="display-5 fw-bold">Историята на всяка кола на едно място.</h1>
         <p class="lead">Протоколи от сервиза, предписания за бъдещи ремонти и записване за посещение.</p>
-        {% if not user.is_authenticated %}
+        {% if user.is_authenticated %}
+            <a class="btn cl-btn btn-lg" href="{% url 'appointment-add' %}">Запиши посещение</a>
+        {% else %}
             <a class="btn cl-btn btn-lg" href="{% url 'register' %}">Създай профил</a>
         {% endif %}
+    </div>
+
+    <div class="row text-center mb-4 g-3">
+        <div class="col-md-4"><div class="cl-card p-3"><h3>{{ operations_count }}</h3>услуги в каталога</div></div>
+        <div class="col-md-4"><div class="cl-card p-3"><h3>{{ mechanics_count }}</h3>механици</div></div>
+        <div class="col-md-4"><div class="cl-card p-3"><h3>{{ protocols_count }}</h3>издадени протокола</div></div>
+    </div>
+
+    <h2 class="h4 mb-3">Какво обслужваме</h2>
+    <div class="row g-3">
+        {% for category in categories %}
+            <div class="col-md-4 col-lg-3">
+                <a class="cl-card p-3 d-block text-decoration-none text-dark h-100" href="{% url 'catalog' %}#cat-{{ category.code }}">
+                    <span class="cl-accent fw-bold">{{ category.code }}.</span> {{ category.name }}
+                </a>
+            </div>
+        {% endfor %}
     </div>
 {% endblock %}

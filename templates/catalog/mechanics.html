@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Механици{% endblock %}
+{% block content %}
+    <h1 class="h3 mb-3">Нашите механици</h1>
+    <div class="row g-3">
+        {% for mechanic in mechanics %}
+            <div class="col-md-6 col-lg-4">
+                <div class="cl-card p-3 h-100">
+                    <h2 class="h5"><a href="{% url 'profile-detail' mechanic.pk %}">{{ mechanic.full_name }}</a></h2>
+                    {% for category in mechanic.specialties.all %}
+                        <span class="badge bg-secondary">{{ category.name }}</span>
+                    {% empty %}
+                        <span class="text-muted small">Без посочени специалности</span>
+                    {% endfor %}
+                </div>
+            </div>
+        {% empty %}
+            <p>Все още няма добавени механици.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

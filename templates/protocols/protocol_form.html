@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load car_tags %}
+{% block title %}Протокол{% endblock %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-9 cl-card p-4">
+            <h1 class="h3 mb-3">{% if object.pk %}Редакция на протокол №{{ object.pk }}{% else %}Нов протокол{% endif %} за {{ form.instance.car.plate }}</h1>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">{{ form.date.label }}</label>
+                        {{ form.date|add_class:"form-control" }}
+                        {% for error in form.date.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">{{ form.mileage.label }}</label>
+                        {{ form.mileage|add_class:"form-control" }}
+                        {% for error in form.mileage.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    </div>
+                </div>
+                <label class="form-label">{{ form.selected_operations.label }}</label>
+                {% for error in form.selected_operations.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                <div class="cl-operations mb-3">
+                    {% for checkbox in form.selected_operations %}
+                        <div class="form-check">{{ checkbox.tag }} <label class="form-check-label" for="{{ checkbox.id_for_label }}">{{ checkbox.choice_label }}</label></div>
+                    {% endfor %}
+                </div>
+                <label class="form-label">{{ form.notes.label }}</label>
+                {{ form.notes|add_class:"form-control" }}
+                <button class="btn cl-btn mt-3">Запази</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

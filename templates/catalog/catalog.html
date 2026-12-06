@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load car_tags %}
+{% block title %}Услуги и цени{% endblock %}
+{% block content %}
+    <h1 class="h3 mb-3">Услуги и цени за труд</h1>
+    {% for category in categories %}
+        <div class="cl-card p-3 mb-3" id="cat-{{ category.code }}">
+            <h2 class="h5">{{ category.code }}. {{ category.name }}</h2>
+            <table class="table table-sm mb-0">
+                {% for operation in category.operations.all %}
+                    <tr>
+                        <td class="text-muted" style="width: 60px">{{ operation.code }}</td>
+                        <td>{{ operation.name }}</td>
+                        <td class="text-end">{{ operation.labor_price|euro }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </div>
+    {% endfor %}
+{% endblock %}

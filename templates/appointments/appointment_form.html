@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Заявка за посещение{% endblock %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-7 cl-card p-4">
+            <h1 class="h3 mb-3">Заявка за посещение</h1>
+            {% include 'partials/form.html' with button='Изпрати' %}
+        </div>
+    </div>
+{% endblock %}

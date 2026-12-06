@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}{% if object %}Редакция на кола{% else %}Нова кола{% endif %}{% endblock %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-7 cl-card p-4">
+            <h1 class="h3 mb-3">{% if object %}Редакция на {{ object.plate }}{% else %}Нова кола{% endif %}</h1>
+            {% include 'partials/form.html' %}
+        </div>
+    </div>
+{% endblock %}

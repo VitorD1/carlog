@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Отказ от заявка{% endblock %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-6 cl-card p-4">
+            <h1 class="h3 mb-3">Отказ от заявка</h1>
+            <p>Да изтрием ли заявката за <strong>{{ object.car.plate }}</strong> на {{ object.preferred_date|date:"d.m.Y" }}?</p>
+            <form method="post">
+                {% csrf_token %}
+                <button class="btn btn-danger">Да, изтрий</button>
+                <a class="btn btn-secondary" href="{% url 'appointment-list' %}">Отказ</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}

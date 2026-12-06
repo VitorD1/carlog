@@ -56,3 +56,26 @@ body {
     font-size: 2.5rem;
     font-weight: bold;
 }
+
+.cl-plate {
+    border: 2px solid var(--cl-dark);
+    border-radius: 4px;
+    padding: 1px 8px;
+    font-family: monospace;
+    font-weight: bold;
+}
+
+.cl-car-photo {
+    width: 220px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cl-operations {
+    max-height: 320px;
+    overflow-y: auto;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 10px;
+}

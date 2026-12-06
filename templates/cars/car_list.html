@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Коли{% endblock %}
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">{% if is_mechanic %}Коли на клиентите{% else %}Моите коли{% endif %}</h1>
+        {% if not is_mechanic %}<a class="btn cl-btn" href="{% url 'car-add' %}">Добави кола</a>{% endif %}
+    </div>
+    <form method="get" class="d-flex gap-2 mb-3">
+        {{ form.query }}
+        <button class="btn btn-outline-secondary">Търси</button>
+    </form>
+    <div class="row g-3">
+        {% for car in cars %}
+            <div class="col-md-6 col-lg-4">
+                <div class="cl-card p-3 h-100">
+                    <h2 class="h5"><a href="{% url 'car-detail' car.pk %}">{{ car.make }} {{ car.model }}</a></h2>
+                    <p class="mb-1"><span class="cl-plate">{{ car.plate }}</span></p>
+                    <p class="mb-0 small text-muted">{{ car.year }} г. · {{ car.mileage }} км{% if is_mechanic %} · {{ car.owner.username }}{% endif %}</p>
+                </div>
+            </div>
+        {% empty %}
+            <p>Няма намерени коли.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

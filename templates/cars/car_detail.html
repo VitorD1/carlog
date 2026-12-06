@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load car_tags %}
+{% block title %}{{ car.plate }}{% endblock %}
+{% block content %}
+    <div class="cl-card p-4 mb-4 d-flex gap-4 flex-wrap">
+        {% if car.photo %}<img src="{{ car.photo.url }}" alt="{{ car }}" class="cl-car-photo">{% endif %}
+        <div>
+            <h1 class="h3">{{ car.make }} {{ car.model }}</h1>
+            <p class="mb-1"><span class="cl-plate">{{ car.plate }}</span></p>
+            <p class="mb-1">Година: {{ car.year }} · Пробег: {{ car.mileage }} км</p>
+            <p class="mb-2">VIN: {{ car.vin|default:"не е посочен" }}</p>
+            {% if user == car.owner %}
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'car-edit' car.pk %}">Редактирай</a>
+                <a class="btn btn-sm btn-outline-danger" href="{% url 'car-delete' car.pk %}">Изтрий</a>
+            {% endif %}
+            {% if is_mechanic %}
+                <a class="btn btn-sm cl-btn" href="{% url 'protocol-add' car.pk %}">Нов протокол</a>
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'recommendation-add' car.pk %}">Ново предписание</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <h2 class="h5">Протоколи</h2>
+    <table class="table cl-card mb-4">
+        <tr><th>№</th><th>Дата</th><th>Пробег</th><th class="text-end">Общо</th></tr>
+        {% for protocol in car.protocols.all %}
+            <tr>
+                <td><a href="{% url 'protocol-detail' protocol.pk %}">{{ protocol.pk }}</a></td>
+                <td>{{ protocol.date|date:"d.m.Y" }}</td>
+                <td>{{ protocol.mileage }} км</td>
+                <td class="text-end">{{ protocol.total|euro }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4" class="text-muted">Все още няма протоколи.</td></tr>
+        {% endfor %}
+    </table>
+
+    <h2 class="h5">Предписания за бъдещи ремонти</h2>
+    <table class="table cl-card">
+        <tr><th>Дейности</th><th>Срок</th><th>Статус</th><th></th></tr>
+        {% for recommendation in car.recommendations.all %}
+            <tr>
+                <td>{% for operation in recommendation.operations.all %}{{ operation }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+                <td>{{ recommendation.due_date|date:"d.m.Y"|default:"" }} {% if recommendation.due_mileage %}/ {{ recommendation.due_mileage }} км{% endif %}</td>
+                <td>{% status_badge recommendation %}</td>
+                <td class="text-end">
+                    {% if user == recommendation.mechanic %}
+                        <a href="{% url 'recommendation-edit' recommendation.pk %}">Редактирай</a> ·
+                        <a class="text-danger" href="{% url 'recommendation-delete' recommendation.pk %}">Изтрий</a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4" class="text-muted">Няма предписания.</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}

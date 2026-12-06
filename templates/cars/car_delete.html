@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Изтриване на кола{% endblock %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-6 cl-card p-4">
+            <h1 class="h3 mb-3">Изтриване на {{ object.plate }}</h1>
+            <p>Заедно с колата ще бъдат изтрити и всички нейни протоколи, предписания и заявки. Сигурни ли сте?</p>
+            <form method="post">
+                {% csrf_token %}
+                <button class="btn btn-danger">Да, изтрий</button>
+                <a class="btn btn-secondary" href="{% url 'car-detail' object.pk %}">Отказ</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}

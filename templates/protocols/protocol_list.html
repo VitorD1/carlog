@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load car_tags %}
+{% block title %}Моите протоколи{% endblock %}
+{% block content %}
+    <h1 class="h3 mb-3">Моите протоколи</h1>
+    <form method="get" class="d-flex gap-2 mb-3">
+        {{ form.query|add_class:"form-control" }}
+        {{ form.sort|add_class:"form-select" }}
+        <button class="btn btn-outline-secondary">Покажи</button>
+    </form>
+    <table class="table cl-card">
+        <tr><th>№</th><th>Кола</th><th>Дата</th><th>Пробег</th><th class="text-end">Общо</th></tr>
+        {% for protocol in protocols %}
+            <tr>
+                <td><a href="{% url 'protocol-detail' protocol.pk %}">{{ protocol.pk }}</a></td>
+                <td>{{ protocol.car.plate }}</td>
+                <td>{{ protocol.date|date:"d.m.Y" }}</td>
+                <td>{{ protocol.mileage }} км</td>
+                <td class="text-end">{{ protocol.total|euro }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5" class="text-muted">Няма протоколи.</td></tr>
+        {% endfor %}
+    </table>
+    {% if is_paginated %}
+        <nav>
+            {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}&query={{ request.GET.query }}&sort={{ request.GET.sort }}">&laquo; Назад</a>{% endif %}
+            <span class="mx-2">Страница {{ page_obj.number }} от {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&query={{ request.GET.query }}&sort={{ request.GET.sort }}">Напред &raquo;</a>{% endif %}
+        </nav>
+    {% endif %}
+{% endblock %}

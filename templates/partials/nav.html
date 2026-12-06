@@ -7,6 +7,15 @@
         <div class="collapse navbar-collapse" id="menu">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Начало</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'catalog' %}">Услуги и цени</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'mechanics' %}">Механици</a></li>
+                {% if user.is_authenticated %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'car-list' %}">{% if is_mechanic %}Коли{% else %}Моите коли{% endif %}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'appointment-list' %}">Заявки</a></li>
+                    {% if is_mechanic %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'protocol-list' %}">Моите протоколи</a></li>
+                    {% endif %}
+                {% endif %}
             </ul>
             <ul class="navbar-nav">
                 {% if user.is_authenticated %}

@@ -1,0 +1,7 @@
+{% if recommendation.status == 'done' %}
+    <span class="badge bg-success">Изпълнено</span>
+{% elif recommendation.is_overdue %}
+    <span class="badge bg-danger">Просрочено</span>
+{% else %}
+    <span class="badge bg-warning text-dark">Чака</span>
+{% endif %}
