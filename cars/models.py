@@ -1,5 +1,5 @@
 from django.conf import settings
-from django.core.validators import MinValueValidator, MaxValueValidator, RegexValidator
+from django.core.validators import MinLengthValidator, MinValueValidator, MaxValueValidator, RegexValidator
 from django.db import models
 
 
@@ -32,7 +32,7 @@ class Car(models.Model):
     vin = models.CharField(
         max_length=17,
         blank=True,
-        validators=[RegexValidator(r'^[A-HJ-NPR-Z0-9]{17}$', 'VIN номерът е от 17 знака, без I, O и Q.')],
+        validators=[MinLengthValidator(17, 'VIN номерът е точно 17 знака.')],
     )
 
     mileage = models.PositiveIntegerField(
