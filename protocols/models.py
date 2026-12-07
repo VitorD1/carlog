@@ -173,6 +173,10 @@ class Recommendation(models.Model):
         default=Status.PENDING,
     )
 
+    reminded = models.BooleanField(
+        default=False,
+    )
+
     created_at = models.DateTimeField(
         auto_now_add=True,
     )

@@ -53,6 +53,11 @@ class Profile(models.Model):
         null=True,
     )
 
+    last_seen = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
     def full_name(self):
         if self.first_name or self.last_name:
             return f'{self.first_name} {self.last_name}'.strip()

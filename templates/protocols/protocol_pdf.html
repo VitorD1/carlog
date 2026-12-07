@@ -1,0 +1,54 @@
+{% load car_tags %}
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @font-face { font-family: DejaVu; src: url("{{ font }}"); }
+        @font-face { font-family: DejaVu; src: url("{{ font_bold }}"); font-weight: bold; }
+        @page { size: a4; margin: 2cm; }
+        body { font-family: DejaVu; font-size: 10pt; color: #1f2a33; }
+        h1 { font-size: 18pt; margin: 0; }
+        h2 { font-size: 12pt; margin-top: 14pt; border-bottom: 1px solid #f28c28; }
+        table { width: 100%; }
+        td { padding: 3pt; }
+        .right { text-align: right; }
+        .total { font-size: 14pt; font-weight: bold; text-align: right; margin-top: 14pt; }
+        .muted { color: #6c757d; }
+    </style>
+</head>
+<body>
+    <h1>CarLog - Протокол №{{ protocol.pk }}</h1>
+    <p>
+        Кола: <b>{{ protocol.car.make }} {{ protocol.car.model }}</b>, рег. № <b>{{ protocol.car.plate }}</b><br>
+        Собственик: {{ protocol.car.owner.profile.full_name }}<br>
+        Дата: {{ protocol.date|date:"d.m.Y" }} · Пробег: {{ protocol.mileage }} км<br>
+        Механик: {{ protocol.mechanic.profile.full_name }}
+    </p>
+
+    <h2>Труд</h2>
+    <table>
+        {% for line in protocol.protocol_operations.all %}
+            <tr><td width="12%">{{ line.operation.code }}</td><td>{{ line.operation.name }}</td><td class="right" width="20%">{{ line.labor_price|euro }}</td></tr>
+        {% endfor %}
+        <tr><td colspan="2"><b>Общо труд</b></td><td class="right"><b>{{ protocol.labor_total|euro }}</b></td></tr>
+    </table>
+
+    <h2>Части</h2>
+    <table>
+        {% for part in protocol.parts.all %}
+            <tr><td>{{ part.name }}</td><td width="25%">{{ part.quantity }} x {{ part.unit_price|euro }}</td><td class="right" width="20%">{{ part.total|euro }}</td></tr>
+        {% empty %}
+            <tr><td colspan="3" class="muted">Без вложени части.</td></tr>
+        {% endfor %}
+        <tr><td colspan="2"><b>Общо части</b></td><td class="right"><b>{{ protocol.parts_total|euro }}</b></td></tr>
+    </table>
+
+    <p class="total">Общо: {{ protocol.total|euro }}</p>
+
+    {% if protocol.notes %}
+        <h2>Бележки</h2>
+        <p>{{ protocol.notes|linebreaksbr }}</p>
+    {% endif %}
+</body>
+</html>

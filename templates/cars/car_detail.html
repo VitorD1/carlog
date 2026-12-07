@@ -41,7 +41,7 @@
         {% for recommendation in car.recommendations.all %}
             <tr>
                 <td>{% for operation in recommendation.operations.all %}{{ operation }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
-                <td>{{ recommendation.due_date|date:"d.m.Y"|default:"" }} {% if recommendation.due_mileage %}/ {{ recommendation.due_mileage }} км{% endif %}</td>
+                <td>{{ recommendation.due_date|date:"d.m.Y"|default:"" }}{% if recommendation.due_date and recommendation.due_mileage %} / {% endif %}{% if recommendation.due_mileage %}{{ recommendation.due_mileage }} км{% endif %}</td>
                 <td>{% status_badge recommendation %}</td>
                 <td class="text-end">
                     {% if user == recommendation.mechanic %}

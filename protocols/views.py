@@ -1,13 +1,20 @@
+from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
+from django.template.loader import render_to_string
 from django.urls import reverse_lazy
+from django.views import View
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from xhtml2pdf import pisa
+from xhtml2pdf.config.resources import default_policy
 
 from appointments.models import Appointment
 from cars.models import Car
 from common.mixins import is_mechanic, MechanicRequiredMixin
 from protocols.forms import ProtocolForm, ProtocolEditForm, PartForm, RecommendationForm, ProtocolSearchForm
 from protocols.models import Protocol, ProtocolOperation, ProtocolPart, Recommendation
+from protocols.tasks import send_protocol_email
 
 
 def save_operations(protocol, operations):
@@ -48,14 +55,31 @@ class ProtocolListView(MechanicRequiredMixin, ListView):
         return context
 
 
-class ProtocolDetailView(LoginRequiredMixin, DetailView):
-    template_name = 'protocols/protocol_detail.html'
-    context_object_name = 'protocol'
-
+class VisibleProtocolMixin(LoginRequiredMixin):
     def get_queryset(self):
         if is_mechanic(self.request.user):
             return Protocol.objects.all()
         return Protocol.objects.filter(car__owner=self.request.user)
+
+
+class ProtocolDetailView(VisibleProtocolMixin, DetailView):
+    template_name = 'protocols/protocol_detail.html'
+    context_object_name = 'protocol'
+
+
+class ProtocolPdfView(VisibleProtocolMixin, View):
+    def get(self, request, pk):
+        protocol = get_object_or_404(self.get_queryset(), pk=pk)
+        fonts = settings.BASE_DIR / 'static' / 'fonts'
+        html = render_to_string('protocols/protocol_pdf.html', {
+            'protocol': protocol,
+            'font': (fonts / 'DejaVuSans.ttf').as_posix(),
+            'font_bold': (fonts / 'DejaVuSans-Bold.ttf').as_posix(),
+        })
+        response = HttpResponse(content_type='application/pdf')
+        response['Content-Disposition'] = f'inline; filename="protocol-{protocol.pk}.pdf"'
+        pisa.CreatePDF(html, dest=response, resource_policy=default_policy(settings.BASE_DIR))
+        return response
 
 
 class ProtocolCreateView(MechanicRequiredMixin, CreateView):
@@ -80,6 +104,7 @@ class ProtocolCreateView(MechanicRequiredMixin, CreateView):
 
         response = super().form_valid(form)
         save_operations(self.object, form.cleaned_data['selected_operations'])
+        send_protocol_email.delay(self.object.pk)
         return response
 
     def get_success_url(self):
@@ -156,6 +181,10 @@ class OwnRecommendationMixin(MechanicRequiredMixin):
 class RecommendationEditView(OwnRecommendationMixin, UpdateView):
     form_class = RecommendationForm
     template_name = 'protocols/recommendation_form.html'
+
+    def form_valid(self, form):
+        form.instance.reminded = False
+        return super().form_valid(form)
 
 
 class RecommendationDeleteView(OwnRecommendationMixin, DeleteView):

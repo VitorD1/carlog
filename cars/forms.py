@@ -24,7 +24,8 @@ class CarForm(forms.ModelForm):
             'plate': forms.TextInput(attrs={'placeholder': 'CA1234AB'}),
             'make': forms.TextInput(attrs={'placeholder': 'напр. Volkswagen'}),
             'model': forms.TextInput(attrs={'placeholder': 'напр. Golf'}),
-            'year': forms.NumberInput(attrs={'placeholder': '2015'}),
+            'year': forms.TextInput(attrs={'inputmode': 'numeric', 'placeholder': '2015'}),
+            'mileage': forms.TextInput(attrs={'inputmode': 'numeric', 'placeholder': '150000'}),
         }
 
 

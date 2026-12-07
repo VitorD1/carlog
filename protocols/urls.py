@@ -6,6 +6,7 @@ urlpatterns = [
     path('', views.ProtocolListView.as_view(), name='protocol-list'),
     path('car/<int:car_pk>/add/', views.ProtocolCreateView.as_view(), name='protocol-add'),
     path('<int:pk>/', views.ProtocolDetailView.as_view(), name='protocol-detail'),
+    path('<int:pk>/pdf/', views.ProtocolPdfView.as_view(), name='protocol-pdf'),
     path('<int:pk>/edit/', views.ProtocolEditView.as_view(), name='protocol-edit'),
     path('<int:pk>/delete/', views.ProtocolDeleteView.as_view(), name='protocol-delete'),
     path('<int:protocol_pk>/parts/add/', views.PartCreateView.as_view(), name='part-add'),

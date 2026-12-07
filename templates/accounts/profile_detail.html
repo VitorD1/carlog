@@ -12,7 +12,8 @@
                 <h2>{{ profile.full_name }}</h2>
                 <p class="mb-1">@{{ profile.user.username }}</p>
                 <p class="mb-1">Град: {{ profile.city|default:"не е посочен" }}</p>
-                <p class="text-muted small">Регистриран на {{ profile.user.date_joined|date:"d.m.Y" }}</p>
+                <p class="text-muted small mb-1">Регистриран на {{ profile.user.date_joined|date:"d.m.Y" }}</p>
+                {% if profile.last_seen %}<p class="text-muted small">Последно активен: {{ profile.last_seen|date:"d.m.Y H:i" }}</p>{% endif %}
                 {% if user == profile.user %}
                     <a class="btn cl-btn btn-sm" href="{% url 'profile-edit' %}">Редактирай профила</a>
                 {% endif %}

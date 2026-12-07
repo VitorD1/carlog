@@ -22,6 +22,7 @@ class ProtocolForm(forms.ModelForm):
         }
         widgets = {
             'date': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
+            'mileage': forms.TextInput(attrs={'inputmode': 'numeric'}),
             'notes': forms.Textarea(attrs={'rows': 3, 'placeholder': 'напр. Клиентът е предупреден за износени гуми'}),
         }
 
@@ -58,11 +59,12 @@ class RecommendationForm(forms.ModelForm):
             'note': 'Бележка',
         }
         help_texts = {
-            'due_mileage': 'Попълнете дата, пробег или и двете.',
+            'due_mileage': 'Километраж, при който да се направи (напр. 157000). Попълнете дата, пробег или и двете.',
         }
         widgets = {
             'operations': forms.CheckboxSelectMultiple,
             'due_date': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
+            'due_mileage': forms.TextInput(attrs={'inputmode': 'numeric', 'placeholder': '157000'}),
             'note': forms.Textarea(attrs={'rows': 3}),
         }
 

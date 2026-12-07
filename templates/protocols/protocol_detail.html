@@ -10,12 +10,13 @@
                 <p class="mb-1">Дата: {{ protocol.date|date:"d.m.Y" }} · Пробег: {{ protocol.mileage }} км</p>
                 <p class="mb-1">Механик: {{ protocol.mechanic.profile.full_name }}</p>
             </div>
-            {% if user == protocol.mechanic %}
-                <div>
+            <div>
+                <a class="btn btn-sm cl-btn" href="{% url 'protocol-pdf' protocol.pk %}" target="_blank">Принтиране</a>
+                {% if user == protocol.mechanic %}
                     <a class="btn btn-sm btn-outline-secondary" href="{% url 'protocol-edit' protocol.pk %}">Редактирай</a>
                     <a class="btn btn-sm btn-outline-danger" href="{% url 'protocol-delete' protocol.pk %}">Изтрий</a>
-                </div>
-            {% endif %}
+                {% endif %}
+            </div>
         </div>
 
         <h2 class="h5 mt-4">Труд</h2>
