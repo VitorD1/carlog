@@ -2,6 +2,7 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm
 
 from accounts.models import AppUser, Profile
+from common.images import clean_photo
 
 
 class RegisterForm(UserCreationForm):
@@ -36,3 +37,6 @@ class ProfileEditForm(forms.ModelForm):
             'phone': forms.TextInput(attrs={'placeholder': '+359888123456'}),
             'city': forms.TextInput(attrs={'placeholder': 'напр. София'}),
         }
+
+    def clean_picture(self):
+        return clean_photo(self.cleaned_data['picture'])

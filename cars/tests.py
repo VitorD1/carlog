@@ -1,5 +1,10 @@
+import tempfile
+from io import BytesIO
+
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
+from PIL import Image
 
 from accounts.models import AppUser
 from cars.forms import CarForm
@@ -37,3 +42,21 @@ class CarTests(TestCase):
         self.client.login(username='petar', password='Pass12345!')
         self.client.post(reverse('car-add'), {'plate': 'PB1111AA', 'make': 'VW', 'model': 'Golf', 'year': 2010, 'mileage': 200000})
         self.assertEqual(Car.objects.get(plate='PB1111AA').owner, self.other)
+
+
+class CarPhotoTests(TestCase):
+    def test_uploaded_photo_has_no_gps_data(self):
+        owner = AppUser.objects.create_user('ivan', 'ivan@test.bg', 'Pass12345!')
+        image = Image.new('RGB', (3000, 2000), 'red')
+        exif = Image.Exif()
+        exif[0x8825] = {2: (42.0, 41.0, 0.0), 4: (23.0, 19.0, 0.0)}
+        buffer = BytesIO()
+        image.save(buffer, format='JPEG', exif=exif)
+        photo = SimpleUploadedFile('car.jpg', buffer.getvalue(), content_type='image/jpeg')
+
+        self.client.login(username='ivan', password='Pass12345!')
+        with self.settings(MEDIA_ROOT=tempfile.mkdtemp()):
+            self.client.post(reverse('car-add'), {'plate': 'CA1234AB', 'make': 'Opel', 'model': 'Astra', 'year': 2015, 'mileage': 1000, 'photo': photo})
+            saved = Image.open(Car.objects.get(owner=owner).photo.path)
+            self.assertEqual(len(saved.getexif()), 0)
+            self.assertLessEqual(max(saved.size), 1600)

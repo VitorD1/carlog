@@ -1,6 +1,7 @@
 from django import forms
 
 from cars.models import Car
+from common.images import clean_photo
 
 
 class CarForm(forms.ModelForm):
@@ -27,6 +28,9 @@ class CarForm(forms.ModelForm):
             'year': forms.TextInput(attrs={'inputmode': 'numeric', 'placeholder': '2015'}),
             'mileage': forms.TextInput(attrs={'inputmode': 'numeric', 'placeholder': '150000'}),
         }
+
+    def clean_photo(self):
+        return clean_photo(self.cleaned_data['photo'])
 
 
 class CarEditForm(CarForm):
