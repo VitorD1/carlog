@@ -6,6 +6,15 @@ recommendations for future repairs. Every protocol can be downloaded as PDF.
 
 **Live demo:** https://vitord1.eu.pythonanywhere.com
 
+**Demo accounts** (test data only):
+
+| Role | Username | Password |
+|---|---|---|
+| Client | `test_client` | `11111test` |
+| Mechanic | `test_mechanic` | `22222test` |
+
+The client has a car and a pending appointment. Log in as the mechanic to accept it and write a protocol.
+
 The user interface is in Bulgarian.
 
 ## Features
